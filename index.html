@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#10152b">
+  <title>ネクト・チェイン | 60秒連鎖パズル</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><div><h1>ネクト・チェイン</h1><p>60秒タイムアタック</p></div></div>
+      <button id="sound-button" class="icon-button" aria-label="サウンド切替">🔊</button>
+    </header>
+
+    <section class="hud" aria-label="ゲーム情報">
+      <div class="hud-card timer-card"><span>TIME</span><strong id="time">60</strong><small>秒</small></div>
+      <div class="hud-card score-card"><span>SCORE</span><strong id="score">0</strong></div>
+      <div class="hud-card chain-card"><span>BEST CHAIN</span><strong id="best-chain">0</strong></div>
+    </section>
+
+    <section class="play-area">
+      <div class="board-wrap">
+        <div class="board-heading"><span>FIELD</span><span id="status-label">READY</span></div>
+        <canvas id="board" aria-label="ゲーム盤面"></canvas>
+        <div id="overlay" class="overlay">
+          <div class="overlay-card">
+            <div class="sparkle">✦</div>
+            <h2 id="overlay-title">つなげて、連鎖！</h2>
+            <p id="overlay-copy">同じ色を4個以上つなげて消そう。<br>上から落ちるペアを動かして連鎖を狙おう！</p>
+            <button id="start-button" class="primary-button">ゲームスタート</button>
+          </div>
+        </div>
+        <div id="chain-flash" class="chain-flash" aria-live="polite"></div>
+      </div>
+      <aside class="side-panel">
+        <div class="next-card"><span class="panel-label">NEXT</span><canvas id="next" aria-label="次のピース"></canvas></div>
+        <div class="howto"><span class="panel-label">あそびかた</span><p>同じ色を<strong>4個以上</strong>つなげると消える！</p><p>消えた上のピースが落ちて、再び4個つながると<strong>連鎖</strong>。</p><p>連鎖が続くほどスコアアップ！</p></div>
+      </aside>
+    </section>
+
+    <section class="controls" aria-label="操作">
+      <div class="move-controls"><button data-action="left" aria-label="左">◀</button><button data-action="down" aria-label="早く落とす">▼</button><button data-action="right" aria-label="右">▶</button></div>
+      <button data-action="rotate" class="rotate-button" aria-label="回転">⟳ <span>回転</span></button>
+      <p class="desktop-hint">キーボード：← → 移動 ／ ↑ 回転 ／ ↓ 高速落下</p>
+    </section>
+    <footer>同色4つ以上で消去 · 連鎖ボーナス · 60秒でハイスコアに挑戦</footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
